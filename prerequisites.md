@@ -10,8 +10,8 @@ Funciona en Linux, Windows y macOS. Cuando los comandos cambian según el sistem
 | Elemento | Mínimo | Notas |
 |---|---|---|
 | Python | 3.11 – 3.13 (el proyecto fija la **3.12**) | Python 3.14 **todavía no** es compatible con las librerías de IA. `uv` descarga la 3.12 automáticamente. |
-| Disco | ~10 GB (CPU) — ~13 GB (GPU), +1,7 GB con Bark | Entorno virtual ≈ 1,3 GB (torch para CPU) o ≈ 4 GB (torch con CUDA); descripción ≈ 1,9 GB; traducción ≈ 2,5 GB; voz ≈ 0,65 GB; detector de texto ≈ 0,6 GB; OCR ≈ 2,65 GB. |
-| RAM | 8 GB | Se recomiendan 16 GB (con todos los modelos cargados la app usa ~7,5 GB en CPU). |
+| Disco | ~8 GB (CPU) — ~11 GB (GPU), +1,7 GB con Bark | Entorno virtual ≈ 1,3 GB (torch para CPU) o ≈ 4 GB (torch con CUDA); descripción ≈ 1,9 GB; traducción ≈ 0,5 GB; voz ≈ 0,65 GB; detector de texto ≈ 0,6 GB; OCR ≈ 2,65 GB. |
+| RAM | 8 GB | Se recomiendan 16 GB (con todos los modelos cargados la app usa ~6 GB en CPU). |
 | GPU (opcional) | NVIDIA, ≥ 2 GB de VRAM | Va mucho más rápido. No es obligatoria: todo funciona en CPU. |
 | Internet | Solo la primera vez | Los modelos se descargan de Hugging Face una vez y se guardan en caché. |
 
@@ -25,14 +25,17 @@ Funciona en Linux, Windows y macOS. Cuando los comandos cambian según el sistem
 
 ### Modelo de traducción (inglés → español)
 
-[`facebook/nllb-200-distilled-600M`](https://huggingface.co/facebook/nllb-200-distilled-600M): multilingüe
-(200 idiomas), ~600M parámetros, **2,5 GB**, ~2,5 s por frase en CPU, ~2,5 GB de RAM. Siempre se ejecuta en CPU.
-Licencia no comercial (CC-BY-NC-4.0). Sus códigos de idioma (`eng_Latn` → `spa_Latn`) están en
-`TRANSLATION_LANG_CODES`, en `vision_aid/config.py`. Su tokenizador necesita `sentencepiece` (ya incluido en `pyproject.toml`).
+[`Helsinki-NLP/opus-mt-tc-big-en-es`](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-es): MarianMT dedicado a
+inglés → español, **466 MB**, ~0,8 s por frase en CPU. Siempre se ejecuta en CPU. Su tokenizador necesita
+`sentencepiece` (ya incluido en `pyproject.toml`).
 
-Alternativas más ligeras: [`Helsinki-NLP/opus-mt-en-es`](https://huggingface.co/Helsinki-NLP/opus-mt-en-es) (MarianMT,
-312 MB, ~0,5 s) y [`Helsinki-NLP/opus-mt-tc-big-en-es`](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-es)
-(466 MB, ~0,8 s). Se activan con `TRANSLATION_MODEL=<modelo>`.
+Alternativas probadas y descartadas (traducciones poco precisas con textos más complejos):
+- [`facebook/nllb-200-distilled-600M`](https://huggingface.co/facebook/nllb-200-distilled-600M): multilingüe, 2,5 GB,
+  ~2,5 s por frase, licencia no comercial. Sus códigos de idioma (`eng_Latn` → `spa_Latn`) están en
+  `TRANSLATION_LANG_CODES`, en `vision_aid/config.py`.
+- [`Helsinki-NLP/opus-mt-en-es`](https://huggingface.co/Helsinki-NLP/opus-mt-en-es): 312 MB, ~0,5 s.
+
+Se activan con `TRANSLATION_MODEL=<modelo>`.
 
 ### Modelo de voz (español)
 
@@ -149,7 +152,7 @@ Los modelos se descargan solos la primera vez que arranca la app. Para hacerlo a
 
 ```bash
 uv run --extra cpu hf download Salesforce/blip-image-captioning-large --include "*.json" "*.txt" "model.safetensors"
-uv run --extra cpu hf download facebook/nllb-200-distilled-600M --include "*.json" "*.model" "pytorch_model.bin"
+uv run --extra cpu hf download Helsinki-NLP/opus-mt-tc-big-en-es --include "*.json" "*.spm" "model.safetensors"
 uv run --extra cpu hf download Sandiago21/speecht5_finetuned_facebook_voxpopuli_spanish --include "*.json" "*.model" "model.safetensors"
 uv run --extra cpu hf download microsoft/speecht5_hifigan
 uv run --extra cpu hf download Matthijs/cmu-arctic-xvectors spkrec-xvect.zip --repo-type dataset
@@ -157,7 +160,7 @@ uv run --extra cpu hf download google/owlv2-base-patch16-ensemble --include "*.j
 uv run --extra cpu hf download zai-org/GLM-OCR
 # Alternativas opcionales:
 uv run --extra cpu hf download Helsinki-NLP/opus-mt-en-es --include "*.json" "*.spm" "pytorch_model.bin"
-uv run --extra cpu hf download Helsinki-NLP/opus-mt-tc-big-en-es --include "*.json" "*.spm" "model.safetensors"
+uv run --extra cpu hf download facebook/nllb-200-distilled-600M --include "*.json" "*.model" "pytorch_model.bin"
 uv run --extra cpu hf download suno/bark-small                      # 1,7 GB
 uv run --extra cpu hf download IDEA-Research/grounding-dino-tiny --include "*.json" "*.txt" "model.safetensors"
 uv run --extra cpu hf download florence-community/Florence-2-base
@@ -203,7 +206,7 @@ En CPU, describir una foto tarda ~20–40 s y leer su texto ~40 s o más (mucho 
 |---|---|---|
 | `CAPTION_MODEL` | `Salesforce/blip-image-captioning-large` | Cualquier modelo BLIP de descripción, p. ej. `Salesforce/blip-image-captioning-base` (más pequeño y rápido). |
 | `MAX_NEW_TOKENS` | `40` | Longitud máxima de la descripción. |
-| `TRANSLATION_MODEL` | `facebook/nllb-200-distilled-600M` | Cualquier modelo de traducción inglés→español de transformers, p. ej. `Helsinki-NLP/opus-mt-en-es` (más ligero). Los modelos multilingües necesitan además una entrada en `TRANSLATION_LANG_CODES` (`vision_aid/config.py`). |
+| `TRANSLATION_MODEL` | `Helsinki-NLP/opus-mt-tc-big-en-es` | Cualquier modelo de traducción inglés→español de transformers, p. ej. `facebook/nllb-200-distilled-600M`. Los modelos multilingües necesitan además una entrada en `TRANSLATION_LANG_CODES` (`vision_aid/config.py`). |
 | `TRANSLATION_MAX_NEW_TOKENS` | `64` | Tokens mínimos por trozo traducido (aumenta con la longitud del texto). |
 | `TRANSLATION_CHUNK_CHARS` | `400` | Los textos largos (OCR) se traducen en trozos de como mucho estos caracteres. |
 | `TTS_MODEL` | `Sandiago21/speecht5_finetuned_facebook_voxpopuli_spanish` | Cualquier modelo SpeechT5, o uno de Bark (`suno/bark-small`, `suno/bark`). |

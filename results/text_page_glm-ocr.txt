@@ -1,0 +1,13 @@
+Reducing the number of images
+
+It is also believed that the performance of a website is a critical factor for success. When it comes to improving performance, one of the crucial things is to reduce the number of HTTP requests. To accomplish this, you can simplify the page's design or/and reduce the number of loaded images that are required to render the page template. These are the following techniques that we can use:
+
+• CSS Sprite: Sprite combines multiple background images into a single image. Combine your images into a single image and use the CSS background-image and background-position properties to display the desired image segment. Instead of having a number of HTTP requests, there will be just one for a larger image file. If the template has multiple background images, they are downloaded sequentially, resulting in a slow page (delays).
+
+• Inline images: Refer to the data URL scheme to embed the image data in the actual page. For smaller images, this can be a performance benefit at the cost of a larger CSS file. The base64 textual representation of image data also takes up more bytes than the binary image. The file created in this way is 15 percent to 40 percent larger before the gzip compression. Inline images are supported across all major browsers except Internet Explorer Version 6 and Version 7 although Version 8 and newer versions reportedly support them.
+
+• CSS3: Wherever it's possible, try to use all features of CSS3 such as rounded corners, shadows, gradient colors, filters, and transform property. If you don't have to support legacy browsers, a lot of geometric shapes (for example a circle, square, oval, triangle, rectangle, or even octagon) can be created with pure CSS3 rather than using graphics (www.css3shapes.com and css-tricks.com/examples/ShapesOfCSS/). Unfortunately, not all the shapes will render correctly in all browsers.
+
+Now that you have a basic grasp on the different types of optional features and additional modules, you can add them to your template. The examples in this chapter are only small samples in comparison to the unlimited number of ways in which you can customize your template. I encourage you to read books about using the next generation animation technology called CSS transitions in your projects, for example, HTML5 and CSS3 Transition, Transformation, and Animation, Aravind Shenoy and Gianluca Guarini (packtpub.com). You'll be able to create repeating transitions, animated sequence, fading links, or buttons without using JavaScripts libraries additionally.
+
+You should keep in mind what features from the module should be used, especially when you're planning to sell a template.

@@ -3,9 +3,6 @@
 __pycache__/
 *.pyc
 
-# Resultados locales de las pruebas (audios y textos del OCR)
-results/
-
 # Notas internas del asistente de desarrollo
 CLAUDE.md
 .claude/

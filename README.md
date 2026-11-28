@@ -33,7 +33,7 @@ uv sync --extra cpu                  # o: uv sync --extra cuda  (con GPU NVIDIA)
 uv run --extra cpu python app.py     # o: uv run --extra cuda python app.py
 ```
 
-La primera vez se descargan los modelos (~8 GB). Cuando el log muestre `Uvicorn running`, abre en el móvil la
+La primera vez se descargan los modelos (~6 GB). Cuando el log muestre `Uvicorn running`, abre en el móvil la
 dirección que indica (`http://<ip-del-ordenador>:3000`). Si no carga, abre el puerto 3000 en el cortafuegos.
 
 Instrucciones completas, configuración y problemas frecuentes: [prerequisites.md](prerequisites.md).
@@ -45,7 +45,7 @@ Para cada tarea se probaron dos modelos (resultados en [models.md](models.md)). 
 | Tarea | Modelo usado | Alternativa probada |
 |---|---|---|
 | Descripción de la imagen | [BLIP large](https://huggingface.co/Salesforce/blip-image-captioning-large) (1,9 GB, ~5 s) | ViT-GPT2 (más rápido, descripciones más genéricas) |
-| Traducción inglés → español | [NLLB-200 600M](https://huggingface.co/facebook/nllb-200-distilled-600M) (2,5 GB, ~2,5 s) | Helsinki opus-mt-en-es y opus-mt-tc-big-en-es (más ligeros y rápidos) |
+| Traducción inglés → español | [Helsinki opus-mt-tc-big-en-es](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-es) (466 MB, ~0,8 s) | NLLB-200 600M y Helsinki opus-mt-en-es (traducciones poco precisas con textos más complejos) |
 | Voz en español | [SpeechT5 español](https://huggingface.co/Sandiago21/speecht5_finetuned_facebook_voxpopuli_spanish) (0,6 GB, ~5 s por frase) | Bark small (lee bien los acentos, pero ~1 min por frase en CPU) |
 | ¿La imagen tiene texto? | [OWLv2](https://huggingface.co/google/owlv2-base-patch16-ensemble) (0,6 GB, ~11 s; acertó 6 de 6) | Grounding DINO tiny (más lento; acertó 5 de 6) |
 | OCR (leer el texto) | [GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) (2,65 GB, 30–180 s; sin errores en las pruebas) | Florence-2 base (4–8 veces más rápido, pero con muchos errores en documentos) |
@@ -58,5 +58,6 @@ Para cada tarea se probaron dos modelos (resultados en [models.md](models.md)). 
 | `web/` | Interfaz para el móvil (HTML, CSS y JavaScript). |
 | `vision_aid/` | Un módulo por paso (`captioning`, `translation`, `text_detection`, `ocr`, `tts`), el flujo completo (`pipeline`) y la configuración (`config`). |
 | `images/` | Imágenes de prueba: `images*.jpg` sin texto, `text_*` con texto. |
+| `results/` | Resultados de las pruebas que no caben en la tabla de `models.md`: audios generados y textos completos del OCR. |
 | `models.md` | Modelos investigados y resultados de las pruebas. |
 | `prerequisites.md` | Guía de instalación completa. |

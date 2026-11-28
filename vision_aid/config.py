@@ -10,15 +10,16 @@ CAPTION_MODEL = os.getenv("CAPTION_MODEL", "Salesforce/blip-image-captioning-lar
 MAX_NEW_TOKENS = int(os.getenv("MAX_NEW_TOKENS", "40"))
 
 # Traducción inglés -> español.
-# facebook/nllb-200-distilled-600M: multilingüe (200 idiomas), ~600M parámetros, 2.5 GB, CPU (~2.5 s).
-# Alternativa ligera: Helsinki-NLP/opus-mt-en-es (312 MB, ~0.5 s).
-TRANSLATION_MODEL = os.getenv("TRANSLATION_MODEL", "facebook/nllb-200-distilled-600M")
+# Helsinki-NLP/opus-mt-tc-big-en-es: MarianMT dedicado a inglés -> español, 466 MB, CPU (~0.8 s).
+# Alternativas probadas y descartadas: facebook/nllb-200-distilled-600M (2.5 GB, ~2.5 s) y
+# Helsinki-NLP/opus-mt-en-es (312 MB): traducciones poco precisas con textos más complejos.
+TRANSLATION_MODEL = os.getenv("TRANSLATION_MODEL", "Helsinki-NLP/opus-mt-tc-big-en-es")
 TRANSLATION_MAX_NEW_TOKENS = int(os.getenv("TRANSLATION_MAX_NEW_TOKENS", "64"))  # mínimo por trozo
 # Los textos largos (OCR) se traducen por trozos de como mucho estos caracteres.
 TRANSLATION_CHUNK_CHARS = int(os.getenv("TRANSLATION_CHUNK_CHARS", "400"))
 
 # Modelos multilingües: necesitan saber el idioma de origen y el de destino (origen, destino).
-# Los modelos dedicados a un solo par (opus-mt-en-es) no aparecen aquí: no lo necesitan.
+# Los modelos dedicados a un solo par (opus-mt-*) no aparecen aquí: no lo necesitan.
 TRANSLATION_LANG_CODES = {
     "facebook/nllb-200-distilled-600M": ("eng_Latn", "spa_Latn"),
 }
