@@ -1,7 +1,5 @@
 # Vision Aid
 
-**Práctica III - Hugging Face** · IA y Big Data · Daniel José Campelo García
-
 Aplicación web para personas ciegas o con baja visión. Desde el móvil se hace una foto (o se sube una imagen)
 y la app **describe en voz alta, en español, lo que hay en ella**. Si la imagen contiene texto (un cartel,
 una etiqueta, un documento), pregunta si se quiere escuchar y, si el usuario responde **Sí**, **lee el texto en voz alta**.
