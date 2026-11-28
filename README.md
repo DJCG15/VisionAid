@@ -1,5 +1,7 @@
 # Vision Aid
 
+**Práctica III - Hugging Face** · IA y Big Data · Daniel José Campelo García
+
 Aplicación web para personas ciegas o con baja visión. Desde el móvil se hace una foto (o se sube una imagen)
 y la app **describe en voz alta, en español, lo que hay en ella**. Si la imagen contiene texto (un cartel,
 una etiqueta, un documento), pregunta si se quiere escuchar y, si el usuario responde **Sí**, **lee el texto en voz alta**.
@@ -8,19 +10,25 @@ Todos los modelos son de Hugging Face y se ejecutan en local con la librería `t
 
 ## Cómo funciona
 
-1. **Describir la imagen**: la imagen se describe en inglés, se traduce al español y se comprueba si tiene texto.
-   La app lo dice en voz alta; si hay texto, termina con «La imagen contiene texto. ¿Quieres que lo lea para ti?».
-2. **Leer el texto** (si se responde «Sí»): el texto se lee con OCR, se traduce si no está en español y se dice en voz alta.
+La foto es el origen de **dos caminos**, cada uno con sus propias tareas:
+
+1. **Describir la escena**: la foto se describe en inglés, la descripción se traduce al español y se dice en voz alta.
+2. **Leer el texto de la foto**: un detector comprueba si la foto tiene texto. Si lo tiene, el audio de la descripción
+   termina con «La imagen contiene texto. ¿Quieres que lo lea para ti?». Si el usuario responde **Sí**, el texto se
+   lee con OCR, se traduce si no está en español y se dice en voz alta.
 
 ```
-foto ─► descripción (EN) ─► traducción (ES) ─► ¿hay texto? ─► voz
-                                                   └─ «Sí» ─► OCR ─► traducción (si hace falta) ─► voz
+        ┌─► Image to Text ─► Translation ─► Text to Speech                         (descripción)
+foto ───┤
+        └─► Text Detection ─► «Sí» ─► OCR ─► Translation* ─► Text to Speech        (texto de la foto)
+
+* solo si el texto no está en español
 ```
 
 ## Requisitos (resumen)
 
 - Python 3.12 (lo instala `uv`), [uv](https://docs.astral.sh/uv/) y Git.
-- 16 GB de RAM recomendados y ~10 GB de disco para los modelos.
+- 16 GB de RAM recomendados y ~8 GB de disco para el entorno y los modelos.
 - GPU NVIDIA opcional: todo funciona en CPU, pero más lento (~20–40 s por foto).
 - Móvil y ordenador en la misma red Wi-Fi.
 
@@ -61,3 +69,4 @@ Para cada tarea se probaron dos modelos (resultados en [models.md](models.md)). 
 | `results/` | Resultados de las pruebas que no caben en la tabla de `models.md`: audios generados y textos completos del OCR. |
 | `models.md` | Modelos investigados y resultados de las pruebas. |
 | `prerequisites.md` | Guía de instalación completa. |
+| `VisionAid - Práctica III.pdf` | Presentación de la práctica: flujo, comparación de modelos y decisiones. |
