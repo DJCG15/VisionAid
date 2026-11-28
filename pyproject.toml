@@ -1,0 +1,45 @@
+[project]
+name = "vision-aid"
+version = "0.1.0"
+description = "Asistente para personas ciegas: describe imágenes (y más adelante OCR), traduce al español y lo lee en voz alta."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi>=0.115",  # servidor web / API (app.py)
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",  # subida de imágenes (formularios multipart)
+    "transformers>=5.24",  # GLM-OCR, OWLv2 y la API usada necesitan transformers 5
+    "accelerate>=1.0",
+    "huggingface_hub>=0.34",
+    "pillow>=10.0",
+    "sentencepiece>=0.2",  # tokenizadores de NLLB / MarianMT
+    "scipy>=1.11",  # procesador de imágenes de OWLv2 (detección de texto)
+]
+
+[project.optional-dependencies]
+# Elige UNA: `uv sync --extra cpu`  o  `uv sync --extra cuda`
+cpu = ["torch>=2.6", "torchvision>=0.21"]
+cuda = ["torch>=2.6", "torchvision>=0.21"]
+
+[tool.uv]
+package = false
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cuda" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cuda" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

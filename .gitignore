@@ -1,0 +1,28 @@
+# Entorno y caché de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Resultados locales de las pruebas (audios y textos del OCR)
+results/
+
+# Notas internas del asistente de desarrollo
+CLAUDE.md
+.claude/
+
+# Pesos de modelos (se descargan de Hugging Face en la caché, no van al repositorio)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.h5
+*.msgpack
+
+# Otros
+.env
+.gradio/
+flagged/
+.DS_Store

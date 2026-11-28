@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <title>Vision Aid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="bar">
+      <span class="brand">Vision Aid</span>
+      <button class="btn btn-ghost btn-sm" id="restart-top" type="button" hidden>Nueva foto</button>
+    </header>
+
+    <!-- Inicio: elegir cámara o imagen -->
+    <section class="screen" id="screen-home" aria-labelledby="home-title">
+      <div class="intro">
+        <h1 id="home-title">¿Qué tienes delante?</h1>
+        <p class="muted">Haz una foto o elige una imagen y te diré en voz alta lo que aparece en ella.</p>
+      </div>
+      <div class="actions">
+        <label class="btn btn-primary btn-xl" for="input-camera">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Hacer una foto
+        </label>
+        <label class="btn btn-outline btn-xl" for="input-upload">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          Subir una imagen
+        </label>
+        <!-- capture="environment": abre directamente la cámara trasera del móvil -->
+        <input class="visually-hidden" id="input-camera" type="file" accept="image/*" capture="environment">
+        <input class="visually-hidden" id="input-upload" type="file" accept="image/*">
+      </div>
+    </section>
+
+    <!-- Resultado: imagen, descripción y pregunta del texto -->
+    <section class="screen" id="screen-result" hidden aria-labelledby="result-title">
+      <figure class="preview">
+        <img id="preview" alt="">
+      </figure>
+
+      <div class="status" id="status" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="status-text">Analizando la imagen…</span>
+      </div>
+
+      <article class="reading" id="description-block" hidden>
+        <h2 class="visually-hidden" id="result-title">Descripción</h2>
+        <p class="original" id="caption" lang="en"></p>
+        <p class="spoken" id="description" tabindex="-1"></p>
+        <button class="btn btn-ghost btn-sm replay" id="replay-description" type="button">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          Escuchar de nuevo
+        </button>
+      </article>
+
+      <div class="question" id="question" hidden>
+        <p class="question-text">La imagen contiene texto. ¿Quieres que lo lea para ti?</p>
+        <div class="choice">
+          <button class="btn btn-primary btn-xl" id="answer-yes" type="button">Sí</button>
+          <button class="btn btn-outline btn-xl" id="answer-no" type="button">No</button>
+        </div>
+      </div>
+
+      <article class="reading reading-text" id="text-block" hidden>
+        <h2 class="label">Texto de la imagen</h2>
+        <!-- Texto original del OCR: solo se muestra si se ha traducido -->
+        <p class="original original-text" id="text-original" lang="en" hidden></p>
+        <p class="spoken spoken-text" id="text" tabindex="-1"></p>
+        <button class="btn btn-ghost btn-sm replay" id="replay-text" type="button">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          Escuchar de nuevo
+        </button>
+      </article>
+
+      <div class="error" id="error" role="alert" hidden></div>
+
+      <div class="actions" id="restart-block" hidden>
+        <button class="btn btn-outline btn-xl" id="restart" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Nueva foto
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="player" preload="auto"></audio>
+  <script src="/app.js"></script>
+</body>
+</html>
